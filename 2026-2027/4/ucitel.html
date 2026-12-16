@@ -876,10 +876,11 @@ t.done()</code></pre>
               vaša. Musia tam byť aspoň dva cykly."
             </p>
             <p>
-              „Okno je 1200 × 850 bodov. Papier A4 naležato má 297 × 210
-              milimetrov. Vydeľte šírku výškou, vyjde 1,41 v oboch prípadoch.
-              Preto obrázok vyplní celý papier. Keby bolo okno štvorcové,
-              zostali by na papieri biele pruhy."
+              „Okno je 1200 × 650 bodov, aby sa zmestilo aj na malé
+              notebooky. Papier A4 naležato má 297 × 210 milimetrov. Vydeľte
+              šírku výškou: papier 1,41, okno 1,85. Okno je pomerne širšie ako
+              papier, preto po vytlačení ostane hore a dole biely pás. Nevadí,
+              hlavné je, že celý obrázok vidíte na obrazovke."
             </p>
             <p>
               „Šablóna má tri časti. Hore nastavenie a dole rámik so štítkom,
@@ -888,18 +889,19 @@ t.done()</code></pre>
             </p>
           </div>
           <div class="watch">
-            <span class="lbl">⚠️ Prečo 1200 × 850 a nie 1400 × 1000</span>
+            <span class="lbl">⚠️ Prečo 1200 × 650</span>
             <ul>
               <li>
-                Pre tlač rozhoduje len pomer strán, nie počet bodov. A4 má
-                297 : 210 = 1,414, okno 1200 : 850 = 1,412 a rámik
-                1160 : 820 = 1,415.
+                Žiacke notebooky majú nízku obrazovku. Okno vysoké 850 sa
+                spolu s titulkom nezmestí nad panel úloh. Korytnačka okno
+                centruje, takže spodok so štítkom by bol pod panelom. 650 sa
+                zmestí.
               </li>
               <li>
-                Na Full HD monitore (1920 × 1080) sa okno vysoké 1000 spolu s
-                titulkom nezmestí nad panel úloh. Korytnačka okno centruje,
-                takže spodných asi 40 bodov, práve so štítkom, by bolo pod
-                panelom. 850 sa zmestí s rezervou.
+                Pre tlač rozhoduje len pomer strán, nie počet bodov. A4 má
+                297 : 210 = 1,414, okno 1200 : 650 = 1,846 a rámik
+                1160 : 620 = 1,871. Obrázok vyplní šírku papiera, hore a dole
+                ostane biely pás, každý asi 2,5 cm.
               </li>
               <li>
                 <code>screen.setup</code> nastavuje veľkosť okna. Kresliaca
@@ -1067,7 +1069,7 @@ t.done()</code></pre>
               okno korytnačky.
             </li>
             <li>
-              Snímka má 1200 × 850 bodov, na A4 to je asi 100 bodov na palec.
+              Snímka má 1200 × 650 bodov, na A4 to je asi 100 bodov na palec.
               Na nástenku stačí.
             </li>
           </ul>
@@ -1082,7 +1084,7 @@ t.done()</code></pre>
             <li>
               Mac: <code>Cmd + Shift + 4</code>, potom medzerník a s
               podržaným <code>Option</code> klik do okna (bez tieňa). Na
-              Retine má snímka 2400 × 1700 bodov, tlač je ostrá.
+              Retine má snímka 2400 × 1300 bodov, tlač je ostrá.
             </li>
             <li>
               Text je na Macu asi o štvrtinu menší ako na školských Windows
@@ -1101,6 +1103,10 @@ t.done()</code></pre>
               Okolo rámika je asi 20 bodov okraja okna, tlačiareň má aj tak
               svoj okraj. Kto chce presne, oreže snímku po rámiku.
             </li>
+            <li>
+              Okno je pomerne širšie ako A4, preto ostane hore a dole biely
+              pás. Je to zámer: okno sa tak zmestí aj na malé notebooky.
+            </li>
           </ul>
         </div>
         <div class="card">
@@ -1115,9 +1121,9 @@ t.done()</code></pre>
               obrázky vytlačíš cestou B.
             </li>
             <li>
-              Krajná možnosť: menšie okno, napríklad 1000 × 710 a rámik ±480
-              × ±340. Treba však prepísať šablónu aj mriežku na liste ešte
-              pred hodinou.
+              Krajná možnosť: ešte menšie okno, napríklad 1000 × 550 a rámik
+              ±480 × ±260, štítok posunúť doľava. Treba však prepísať šablónu
+              aj mriežku na liste ešte pred hodinou.
             </li>
           </ul>
         </div>
@@ -1209,9 +1215,9 @@ t.done()</code></pre>
             <div class="file">
               <span class="name">sablona.py</span>
               <pre><code>import turtle as t
-# --- okno veľkosti A4 (nemeň) ---
+# --- veľkosť okna (nemeň) ---
 screen = t.Screen()
-screen.setup(width=1200, height=850)
+screen.setup(width=1200, height=650)
 t.speed(0)
 
 # --- tvoje meno a dnešný dátum ---
@@ -1221,7 +1227,7 @@ datum = "16. 12. 2026"
 
 # --- TU KRESLI ---
 # rámik: x od -580 do 580
-#        y od -410 do 410
+#        y od -310 do 310
 
 
 # --- rámik a štítok (nemeň) ---
@@ -1231,27 +1237,27 @@ t.pencolor("black")
 t.fillcolor("white")
 # rámik
 t.penup()
-t.goto(-580, -410)
+t.goto(-580, -310)
 t.pendown()
-t.goto(580, -410)
-t.goto(580, 410)
-t.goto(-580, 410)
-t.goto(-580, -410)
+t.goto(580, -310)
+t.goto(580, 310)
+t.goto(-580, 310)
+t.goto(-580, -310)
 # štítok
 t.penup()
-t.goto(230, -400)
+t.goto(230, -300)
 t.pendown()
 t.begin_fill()
-t.goto(570, -400)
-t.goto(570, -340)
-t.goto(230, -340)
-t.goto(230, -400)
+t.goto(570, -300)
+t.goto(570, -240)
+t.goto(230, -240)
+t.goto(230, -300)
 t.end_fill()
 t.penup()
-t.goto(555, -370)
+t.goto(555, -270)
 t.write(meno + " " + priezvisko, align="right",
         font=("Arial", 13, "bold"))
-t.goto(555, -394)
+t.goto(555, -294)
 t.write("Informatika 9. ročník · " + datum,
         align="right", font=("Arial", 10, "normal"))
 
@@ -1264,9 +1270,9 @@ t.done()</code></pre>
             <div class="file">
               <span class="name">priezvisko_meno_vzor.py</span>
               <pre><code>import turtle as t
-# --- okno veľkosti A4 (nemeň) ---
+# --- veľkosť okna (nemeň) ---
 screen = t.Screen()
-screen.setup(width=1200, height=850)
+screen.setup(width=1200, height=650)
 t.speed(0)
 
 # --- tvoje meno a dnešný dátum ---
@@ -1276,61 +1282,61 @@ datum = "16. 12. 2026"
 
 # --- TU KRESLI ---
 # rámik: x od -580 do 580
-#        y od -410 do 410
+#        y od -310 do 310
 
 t.bgcolor("midnightblue")
 
 # sneh dole cez celý rámik
 t.penup()
-t.goto(-580, -410)
+t.goto(-580, -310)
 t.fillcolor("white")
 t.begin_fill()
-t.goto(580, -410)
-t.goto(580, -160)
-t.goto(-580, -160)
-t.goto(-580, -410)
+t.goto(580, -310)
+t.goto(580, -60)
+t.goto(-580, -60)
+t.goto(-580, -310)
 t.end_fill()
 
 # mesiac: zlatá bodka a na nej posunutá bodka farby oblohy
-t.goto(420, 270)
+t.goto(420, 210)
 t.dot(130, "gold")
-t.goto(455, 295)
+t.goto(455, 235)
 t.dot(130, "midnightblue")
 
 # hviezdy: v každom kole tri bodky v rôznej výške
 x = -540
 for i in range(10):
-    t.goto(x, 360)
+    t.goto(x, 280)
     t.dot(8, "white")
-    t.goto(x + 40, 250)
+    t.goto(x + 40, 180)
     t.dot(5, "white")
-    t.goto(x + 75, 310)
+    t.goto(x + 75, 230)
     t.dot(6, "white")
     x = x + 105
 
 # stromčeky
 x = -500
 for i in range(4):
-    t.goto(x, -190)
+    t.goto(x, -90)
     t.fillcolor("saddlebrown")
     t.begin_fill()
-    t.goto(x + 24, -190)
-    t.goto(x + 24, -150)
-    t.goto(x, -150)
-    t.goto(x, -190)
+    t.goto(x + 24, -90)
+    t.goto(x + 24, -50)
+    t.goto(x, -50)
+    t.goto(x, -90)
     t.end_fill()
-    t.goto(x - 55, -150)
+    t.goto(x - 55, -50)
     t.fillcolor("darkgreen")
     t.begin_fill()
-    t.goto(x + 79, -150)
-    t.goto(x + 12, 40)
-    t.goto(x - 55, -150)
+    t.goto(x + 79, -50)
+    t.goto(x + 12, 140)
+    t.goto(x - 55, -50)
     t.end_fill()
     x = x + 120
 
 # domček
 x = -10
-y = -200
+y = -100
 t.goto(x, y)
 t.fillcolor("khaki")
 t.begin_fill()
@@ -1357,27 +1363,27 @@ t.pencolor("sienna")
 x = -60
 for i in range(14):
     t.penup()
-    t.goto(x, -260)
+    t.goto(x, -160)
     t.pendown()
-    t.goto(x, -200)
+    t.goto(x, -100)
     x = x + 20
 
 # snehuliak: sivá bodka pod bielou je obrys
 t.penup()
-t.goto(380, -250)
+t.goto(380, -150)
 t.dot(124, "lightgray")
 t.dot(120, "white")
-t.goto(380, -160)
+t.goto(380, -60)
 t.dot(88, "lightgray")
 t.dot(84, "white")
-t.goto(380, -95)
+t.goto(380, 5)
 t.dot(64, "lightgray")
 t.dot(60, "white")
-t.goto(370, -88)
+t.goto(370, 12)
 t.dot(8, "black")
-t.goto(390, -88)
+t.goto(390, 12)
 t.dot(8, "black")
-t.goto(380, -100)
+t.goto(380, 0)
 t.dot(12, "orange")
 
 # --- rámik a štítok (nemeň) ---
@@ -1387,27 +1393,27 @@ t.pencolor("black")
 t.fillcolor("white")
 # rámik
 t.penup()
-t.goto(-580, -410)
+t.goto(-580, -310)
 t.pendown()
-t.goto(580, -410)
-t.goto(580, 410)
-t.goto(-580, 410)
-t.goto(-580, -410)
+t.goto(580, -310)
+t.goto(580, 310)
+t.goto(-580, 310)
+t.goto(-580, -310)
 # štítok
 t.penup()
-t.goto(230, -400)
+t.goto(230, -300)
 t.pendown()
 t.begin_fill()
-t.goto(570, -400)
-t.goto(570, -340)
-t.goto(230, -340)
-t.goto(230, -400)
+t.goto(570, -300)
+t.goto(570, -240)
+t.goto(230, -240)
+t.goto(230, -300)
 t.end_fill()
 t.penup()
-t.goto(555, -370)
+t.goto(555, -270)
 t.write(meno + " " + priezvisko, align="right",
         font=("Arial", 13, "bold"))
-t.goto(555, -394)
+t.goto(555, -294)
 t.write("Informatika 9. ročník · " + datum,
         align="right", font=("Arial", 10, "normal"))
 

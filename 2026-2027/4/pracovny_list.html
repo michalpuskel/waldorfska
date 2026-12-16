@@ -802,9 +802,9 @@ t.done()</code></pre>
       <div class="pair tplpair">
         <div class="tpl">
           <pre id="sablona"><code>import turtle as t
-# --- okno veľkosti A4 (nemeň) ---
+# --- veľkosť okna (nemeň) ---
 screen = t.Screen()
-screen.setup(width=1200, height=850)
+screen.setup(width=1200, height=650)
 t.speed(0)
 
 # --- tvoje meno a dnešný dátum ---
@@ -814,7 +814,7 @@ datum = "16. 12. 2026"
 
 # --- TU KRESLI ---
 # rámik: x od -580 do 580
-#        y od -410 do 410
+#        y od -310 do 310
 
 <span class="scr">
 # --- rámik a štítok (nemeň) ---
@@ -824,27 +824,27 @@ t.pencolor("black")
 t.fillcolor("white")
 # rámik
 t.penup()
-t.goto(-580, -410)
+t.goto(-580, -310)
 t.pendown()
-t.goto(580, -410)
-t.goto(580, 410)
-t.goto(-580, 410)
-t.goto(-580, -410)
+t.goto(580, -310)
+t.goto(580, 310)
+t.goto(-580, 310)
+t.goto(-580, -310)
 # štítok
 t.penup()
-t.goto(230, -400)
+t.goto(230, -300)
 t.pendown()
 t.begin_fill()
-t.goto(570, -400)
-t.goto(570, -340)
-t.goto(230, -340)
-t.goto(230, -400)
+t.goto(570, -300)
+t.goto(570, -240)
+t.goto(230, -240)
+t.goto(230, -300)
 t.end_fill()
 t.penup()
-t.goto(555, -370)
+t.goto(555, -270)
 t.write(meno + " " + priezvisko, align="right",
         font=("Arial", 13, "bold"))
-t.goto(555, -394)
+t.goto(555, -294)
 t.write("Informatika 9. ročník · " + datum,
         align="right", font=("Arial", 10, "normal"))
 
@@ -858,10 +858,11 @@ t.write("Informatika 9. ročník · " + datum,
             <p>
               <strong>Veľkosť okna.</strong> <code>screen = t.Screen()</code>
               je okno korytnačky. <code>screen.setup(…)</code> mu nastaví
-              šírku 1200 a výšku 850 bodov. Papier A4 má 297 × 210 mm.
-              Vypočítaj 297 : 210 = <span class="blank">&nbsp;</span> a
-              1200 : 850 = <span class="blank">&nbsp;</span>. Rovnaký pomer:
-              obrázok vyplní celý papier.
+              šírku 1200 a výšku 650 bodov, aby sa zmestilo aj na malú
+              obrazovku. Papier A4 má 297 × 210 mm. Vypočítaj
+              297 : 210 = <span class="blank">&nbsp;</span> a
+              1200 : 650 = <span class="blank">&nbsp;</span>. Okno je
+              pomerne širšie, preto na papieri ostane hore a dole biely pás.
             </p>
           </div>
           <ol class="how">
@@ -882,32 +883,32 @@ t.write("Informatika 9. ročník · " + datum,
 
       <div class="pair planpair">
         <div class="plan-wrap">
-          <svg viewBox="-690 -434 1290 892" width="100%" style="max-width: 112mm" role="img" aria-label="Mriežka na náčrt: rámik od -580 do 580 a od -410 do 410, vpravo dole štítok">
+          <svg viewBox="-690 -334 1320 692" width="100%" style="max-width: 112mm" role="img" aria-label="Mriežka na náčrt: rámik od -580 do 580 a od -310 do 310, vpravo dole štítok">
             <defs>
               <pattern id="grid-p" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
                 <path d="M100 0H0V100" fill="none" stroke="#c3c9d2" stroke-width="2" />
               </pattern>
             </defs>
-            <rect x="-580" y="-410" width="1160" height="820" fill="url(#grid-p)" />
-            <path d="M-580 0H580M0 -410V410" stroke="#5b6573" stroke-width="3" />
-            <rect x="-580" y="-410" width="1160" height="820" fill="none" stroke="#1d232b" stroke-width="5" />
-            <rect x="230" y="340" width="340" height="60" fill="#fff" stroke="#1d232b" stroke-width="3" />
-            <text x="400" y="380" font-size="28" text-anchor="middle" fill="#5b6573">štítok</text>
+            <rect x="-580" y="-310" width="1160" height="620" fill="url(#grid-p)" />
+            <path d="M-580 0H580M0 -310V310" stroke="#5b6573" stroke-width="3" />
+            <rect x="-580" y="-310" width="1160" height="620" fill="none" stroke="#1d232b" stroke-width="5" />
+            <rect x="230" y="240" width="340" height="60" fill="#fff" stroke="#1d232b" stroke-width="3" />
+            <text x="400" y="280" font-size="28" text-anchor="middle" fill="#5b6573">štítok</text>
             <g font-size="28" fill="#1d232b" text-anchor="middle">
-              <text x="-580" y="446">-580</text>
-              <text x="-400" y="446">-400</text>
-              <text x="-200" y="446">-200</text>
-              <text x="0" y="446">0</text>
-              <text x="200" y="446">200</text>
-              <text x="400" y="446">400</text>
-              <text x="580" y="446">580</text>
+              <text x="-580" y="346">-580</text>
+              <text x="-400" y="346">-400</text>
+              <text x="-200" y="346">-200</text>
+              <text x="0" y="346">0</text>
+              <text x="200" y="346">200</text>
+              <text x="400" y="346">400</text>
+              <text x="580" y="346">580</text>
             </g>
             <g font-size="28" fill="#1d232b" text-anchor="end">
-              <text x="-592" y="-400">410</text>
+              <text x="-592" y="-300">310</text>
               <text x="-592" y="-190">200</text>
               <text x="-592" y="10">0</text>
               <text x="-592" y="210">-200</text>
-              <text x="-592" y="420">-410</text>
+              <text x="-592" y="320">-310</text>
             </g>
           </svg>
         </div>
